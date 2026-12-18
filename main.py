@@ -15,6 +15,10 @@ def solve(block):
     grid = wall_row + block + b"\n" + wall_row
     start = grid.find(83)  # S
     exit_cell = grid.find(69)  # E
+    if start < 0 or exit_cell < 0:
+        # No start or no exit means no route exists; answer -1 (the same
+        # as an unreachable exit) instead of indexing dist with -1.
+        return -1
 
     # One signed distance list for both searches: 0 = open and unreached,
     # 1 = wall, d + 2 = reached from S in d moves, -(d + 2) = from E.
